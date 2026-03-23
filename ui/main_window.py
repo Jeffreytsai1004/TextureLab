@@ -279,7 +279,9 @@ class CollapsibleChannelFrame(ctk.CTkFrame):
     def _set_file(self, file_path: str):
         """Set the file path and update UI."""
         if not os.path.exists(file_path):
-            messagebox.showerror("Error", f"File not found: {file_path}")
+            # Get the toplevel window as parent for messagebox
+            parent = self.winfo_toplevel()
+            messagebox.showerror("Error", f"File not found: {file_path}", parent=parent)
             return
         
         self.file_path = file_path
@@ -871,7 +873,7 @@ Quick Operations:
 • Drag and drop images to the channel title bar to import directly.
 • Click the channel title to expand/collapse the panel."""
         
-        messagebox.showinfo("Help", help_text)
+        messagebox.showinfo("Help", help_text, parent=self)
     
     def _on_channel_file_changed(self, channel: str, file_path: str):
         """Handle channel file change."""
@@ -930,7 +932,8 @@ Quick Operations:
             title="Save Combined Image",
             initialdir=initial_dir if os.path.isdir(initial_dir) else "",
             defaultextension=file_type[1][1:],
-            filetypes=[file_type, ("All Files", "*.*")]
+            filetypes=[file_type, ("All Files", "*.*")],
+            parent=self  # Ensure dialog is parented to main window
         )
         
         if not output_path:
@@ -947,7 +950,9 @@ Quick Operations:
         )
         
         if combined is None:
-            messagebox.showerror("Error", "Failed to combine channels, please check the input images")
+            messagebox.showerror("Error", "Failed to combine channels, please check the input images", parent=self)
+            self.lift()  # Bring main window to front
+            self.focus_force()  # Force focus back to main window
             return
         
         # Save image
@@ -958,13 +963,17 @@ Quick Operations:
         )
         
         if success:
-            messagebox.showinfo("Success", f"Image saved to:\n{output_path}")
+            messagebox.showinfo("Success", f"Image saved to:\n{output_path}", parent=self)
         else:
-            messagebox.showerror("Error", "Failed to save image")
+            messagebox.showerror("Error", "Failed to save image", parent=self)
+        
+        # Ensure main window stays active after messagebox
+        self.lift()  # Bring main window to front
+        self.focus_force()  # Force focus back to main window
     
     def _reset_settings(self):
         """Reset all settings to defaults."""
-        if messagebox.askyesno("Confirm", "Are you sure you want to reset all settings?"):
+        if messagebox.askyesno("Confirm", "Are you sure you want to reset all settings?", parent=self):
             self.config.reset_to_defaults()
             
             # Reset channel frames

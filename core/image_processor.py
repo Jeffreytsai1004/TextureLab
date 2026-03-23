@@ -21,7 +21,6 @@ try:
     IMAGEIO_AVAILABLE = True
 except ImportError:
     IMAGEIO_AVAILABLE = False
-    print("Warning: imageio not available, EXR support will be limited")
 
 # For PSD format support
 try:
@@ -29,7 +28,6 @@ try:
     PSD_TOOLS_AVAILABLE = True
 except ImportError:
     PSD_TOOLS_AVAILABLE = False
-    print("Warning: psd_tools not available, PSD reading support will be limited")
 
 
 class ChannelSource(Enum):

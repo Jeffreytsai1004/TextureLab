@@ -17,50 +17,29 @@ if APP_DIR not in sys.path:
     sys.path.insert(0, APP_DIR)
 
 
-def check_dependencies():
+def check_dependencies_quick():
     """
-    Check if all required dependencies are installed.
+    Quick check for critical dependencies only.
+    Uses importlib to avoid actually loading heavy modules.
     
     Returns:
         Tuple of (all_installed: bool, missing: list)
     """
+    import importlib.util
+    
     missing = []
+    critical_deps = [
+        ("customtkinter", "customtkinter"),
+        ("PIL", "Pillow"),
+        ("cv2", "opencv-python"),
+        ("numpy", "numpy"),
+        ("tkinterdnd2", "tkinterdnd2"),
+    ]
     
-    try:
-        import customtkinter
-    except ImportError:
-        missing.append("customtkinter")
-    
-    try:
-        from PIL import Image
-    except ImportError:
-        missing.append("Pillow")
-    
-    try:
-        import cv2
-    except ImportError:
-        missing.append("opencv-python")
-    
-    try:
-        import numpy
-    except ImportError:
-        missing.append("numpy")
-    
-    try:
-        from tkinterdnd2 import TkinterDnD
-    except ImportError:
-        missing.append("tkinterdnd2")
-    
-    # Optional dependencies
-    try:
-        import imageio
-    except ImportError:
-        print("Warning: imageio not installed. EXR support will be limited.")
-    
-    try:
-        import psd_tools
-    except ImportError:
-        print("Warning: psd_tools not installed. PSD reading support will be limited.")
+    for module_name, package_name in critical_deps:
+        spec = importlib.util.find_spec(module_name)
+        if spec is None:
+            missing.append(package_name)
     
     return len(missing) == 0, missing
 
@@ -105,29 +84,18 @@ def main():
     """
     Main entry point for the TextureLab application.
     """
-    print("Starting TextureLab...")
-    print(f"Python version: {sys.version}")
-    print(f"Application directory: {APP_DIR}")
-    
-    # Check dependencies
-    deps_ok, missing = check_dependencies()
+    # Quick dependency check using importlib (fast)
+    deps_ok, missing = check_dependencies_quick()
     if not deps_ok:
         show_dependency_error(missing)
         sys.exit(1)
-    
-    print("All dependencies satisfied.")
     
     # Import and create the application
     try:
         from ui.main_window import create_app
         
-        print("Creating application window...")
         app = create_app()
-        
-        print("Application started successfully.")
         app.mainloop()
-        
-        print("Application closed.")
         
     except Exception as e:
         print(f"Error starting application: {e}")
