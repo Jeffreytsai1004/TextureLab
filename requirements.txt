@@ -1,0 +1,21 @@
+# TextureLab - Texture channel compositing tool依赖
+
+# GUI Framework
+customtkinter>=5.2.0
+
+# Image Processing
+Pillow>=10.0.0
+opencv-python>=4.8.0
+numpy>=1.24.0
+
+# Drag and Drop support
+tkinterdnd2>=0.3.0
+
+# EXR format support (optional but recommended)
+imageio>=2.31.0
+imageio[ffmpeg]
+
+# PSD format support (optional)
+psd-tools>=1.9.0
+
+pyinstaller>=5.0.0
