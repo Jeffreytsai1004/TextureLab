@@ -92,7 +92,7 @@ def main():
     
     # Import and create the application
     try:
-        from ui.main_window import create_app
+        from TextureLab.ui.main_window import create_app
         
         app = create_app()
         app.mainloop()

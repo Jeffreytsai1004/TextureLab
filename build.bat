@@ -14,7 +14,6 @@ echo.
 
 REM Set variables
 set "VENV_DIR=.venv"
-set "SPEC_FILE=TextureLab.spec"
 set "OUTPUT_NAME=TextureLab"
 set "DIST_DIR=dist"
 set "BUILD_DIR=build"
@@ -236,7 +235,7 @@ REM ============================================
 echo [STEP 7] Building executable...
 echo ============================================
 
-python -m PyInstaller "%SPEC_FILE%" --clean --noconfirm
+python -m PyInstaller main.py --name TextureLab --onefile --windowed --clean --noconfirm --icon "TextureLab/icons/TextureLab.ico" --add-data "TextureLab/icons;TextureLab/icons" --collect-all customtkinter --collect-all tkinterdnd2 --collect-all psd_tools --collect-all imageio
 
 if errorlevel 1 (
     echo.

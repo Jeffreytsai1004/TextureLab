@@ -14,8 +14,8 @@ import customtkinter as ctk
 from tkinter import filedialog, messagebox
 from tkinterdnd2 import DND_FILES, TkinterDnD
 
-from core.image_processor import ImageProcessor, ChannelSource, OutputFormat
-from utils.config_manager import get_config
+from TextureLab.core.image_processor import ImageProcessor, ChannelSource, OutputFormat
+from TextureLab.utils.config_manager import get_config
 
 
 # Set appearance mode and color theme
